@@ -1,0 +1,43 @@
+{
+  "input": "examples/armchair_photo.png",
+  "provider": "offline",
+  "segmentation": "grabcut",
+  "spec": {
+    "category": "armchair",
+    "description": "armchair (offline estimate)",
+    "width_mm": 850.0,
+    "depth_mm": 820.0,
+    "height_mm": 800.0,
+    "seats": 1,
+    "has_arms": true,
+    "top_view_features": [
+      "parametric template"
+    ],
+    "confidence": 0.9
+  },
+  "qa": {
+    "passed": true,
+    "reasons": [],
+    "measured_width_mm": 846.3,
+    "measured_depth_mm": 816.5,
+    "entities": 8,
+    "attempt": 1
+  },
+  "mm_per_px": 1.2408759124087592,
+  "artifacts": {
+    "dxf": "examples/output/armchair_photo_topview.dxf",
+    "isolated": "examples/output/armchair_photo_isolated.png",
+    "mask": "examples/output/armchair_photo_mask.png",
+    "topview": "examples/output/armchair_photo_topview.png",
+    "cad_preview": "examples/output/armchair_photo_cad_preview.png"
+  },
+  "log": [
+    "ingest: armchair_photo.png 1200x1050 -> 1200x1050",
+    "segment: grabcut, foreground=24.6%",
+    "analyze[offline]: armchair 850x820 mm (conf 0.90)",
+    "generate_topview: attempt 1 via ParametricTopViewGenerator",
+    "clean_topview: 753x727 px, 1.241 mm/px",
+    "vectorize: contours=9 final_entities=9",
+    "qa: PASS "
+  ]
+}

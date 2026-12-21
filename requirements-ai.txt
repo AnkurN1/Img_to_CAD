@@ -1,0 +1,8 @@
+# Hosted model providers (install the ones you use)
+-r requirements.txt
+langchain-openai>=0.2
+openai>=1.40
+langchain-google-genai>=2.0
+google-genai>=1.0
+# Deep-learning background removal (U^2-Net); falls back to GrabCut if absent
+rembg>=2.0
