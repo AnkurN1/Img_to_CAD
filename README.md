@@ -37,7 +37,7 @@ An agentic computer-vision pipeline that takes a product photo of a piece of fur
 
 ## Live demo
 
-> **Try it:** _[add your Streamlit Cloud link here once deployed](https://imgtocad-nefb7jeu8onxzywuumdaqn.streamlit.app/)_
+> **Try it:** _[LIVE DEMO LINK](https://imgtocad-nefb7jeu8onxzywuumdaqn.streamlit.app/)_
 
 ![AltoCAD web demo](docs/demo_screenshot.png)
 
