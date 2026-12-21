@@ -22,6 +22,7 @@ An agentic computer-vision pipeline that takes a product photo of a piece of fur
 <sub>The example above is real output from this repo (`examples/`), produced with `--provider offline`: the input is a synthetic render, and step 3 uses the built-in parametric plan generator rather than a hosted image model.</sub>
 
 ## Table of contents
+- [Live demo](#live-demo)
 - [What it does](#what-it-does)
 - [How it works](#how-it-works)
 - [The LangGraph agent](#the-langgraph-agent)
@@ -33,6 +34,22 @@ An agentic computer-vision pipeline that takes a product photo of a piece of fur
 - [Configuration](#configuration)
 - [Testing](#testing)
 - [Roadmap](#roadmap)
+
+## Live demo
+
+> **Try it:** _add your Streamlit Cloud link here once deployed_
+
+![AltoCAD web demo](docs/demo_screenshot.png)
+
+The web demo (`streamlit_app.py`) lets you upload a furniture photo, pick the model provider, and watch the LangGraph agent run node by node. It shows each stage image, the LLM's `FurnitureSpec`, the QA result, and buttons to download the **DXF**, top-view PNG and JSON report. With no upload it runs on the sample armchair.
+
+Run it locally:
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Deploy it free with a shareable link on [Streamlit Community Cloud](https://share.streamlit.io): **Create app** → choose this repo → main file `streamlit_app.py` → **Deploy**. To enable the real models, add `OPENAI_API_KEY` or `GOOGLE_API_KEY` under the app's **Settings → Secrets**, and add `requirements-ai.txt` packages to `requirements.txt`.
 
 ## What it does
 
@@ -100,8 +117,8 @@ Why LangGraph:
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/altocad.git
-cd altocad
+git clone https://github.com/AnkurN1/Img_to_CAD.git
+cd Img_to_CAD
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -136,7 +153,7 @@ print(state["spec"], state["qa"], state["artifacts"]["dxf"])
 ```
 
 ### Classic vectorizer (drawing → CAD)
-The original desktop app is unchanged in behaviour. It converts any raster line drawing to DXF/DWG and shows every internal stage (blur/FFT, threshold histogram, morphology, component heatmaps, skeleton thickness, vector preview, interactive CAD viewer):
+Install the GUI extra first: `pip install -r requirements-gui.txt`. The original desktop app is unchanged in behaviour. It converts any raster line drawing to DXF/DWG and shows every internal stage (blur/FFT, threshold histogram, morphology, component heatmaps, skeleton thickness, vector preview, interactive CAD viewer):
 
 ```bash
 python app.py                                    # GUI (PySide6)
@@ -148,6 +165,7 @@ python app.py --input plan.png --output out --mode centerline --scale 0.5
 ```
 altocad/
 ├── app.py                    # AltoCAD core engine + PySide6 GUI + classic CLI
+├── streamlit_app.py          # web demo (Streamlit Community Cloud ready)
 ├── altocad_ai/               # AI layer
 │   ├── graph.py              #   LangGraph StateGraph + run_pipeline()
 │   ├── nodes.py              #   ingest, segment, analyze, generate, clean, vectorize, qa, export
@@ -158,11 +176,12 @@ altocad/
 ├── examples/
 │   ├── armchair_photo.png    #   sample input (synthetic render)
 │   └── output/               #   real pipeline outputs: DXF, PNGs, report.json
-├── docs/pipeline.png         # flow figure used above
+├── docs/                     # pipeline figure + demo screenshot
 ├── scripts/                  # regenerate sample input and figure
 ├── tests/test_pipeline.py    # end-to-end + QA-retry tests
-├── requirements.txt
-└── requirements-ai.txt
+├── requirements.txt          # core + AI pipeline + web demo
+├── requirements-ai.txt       # OpenAI / Gemini / rembg
+└── requirements-gui.txt      # PySide6 desktop GUI
 ```
 
 ## Outputs
